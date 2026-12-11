@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAGIC MIND</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- Welcome Screen -->
+
+        <section id="welcome-screen" class="screen">
+
+            <div class="magic-icon">✦</div>
+
+            <h1>MAGIC MIND</h1>
+
+            <p class="subtitle">THE ART OF READING MINDS</p>
+
+            <div class="divider"></div>
+
+            <p class="description">
+                Think of any playing card.
+                Keep it in your mind.
+                Let magic reveal your secret!
+            </p>
+
+            <div class="magic-symbol">♠ ♥ ♦ ♣</div>
+
+            <button id="start-btn" class="gold-button">
+                START MAGIC
+            </button>
+
+            <p class="footer-text">
+                ✨ 52 CARDS · ONE MIND · PURE MAGIC ✨
+            </p>
+
+        </section>
+
+
+        <!-- Card Selection Screen -->
+
+        <section id="deck-screen" class="screen hidden">
+
+            <h2>CHOOSE YOUR CARD</h2>
+
+            <p>Think of any one card shown below.</p>
+
+            <div id="deck-container" class="card-grid"></div>
+
+            <button id="continue-btn" class="gold-button">
+                I'VE CHOSEN MY CARD
+            </button>
+
+        </section>
+
+
+        <!-- Magic Question Screen -->
+
+        <section id="question-screen" class="screen hidden">
+
+            <h2 id="question-title">CARD SET 1</h2>
+
+            <p>Is your selected card present here?</p>
+
+            <div id="question-cards" class="card-grid"></div>
+
+            <div class="answer-buttons">
+
+                <button id="yes-btn" class="gold-button">
+                    YES
+                </button>
+
+                <button id="no-btn" class="dark-button">
+                    NO
+                </button>
+
+            </div>
+
+            <p id="progress-text">QUESTION 1 OF 6</p>
+
+        </section>
+
+
+        <!-- Result Screen -->
+
+        <section id="result-screen" class="screen hidden">
+
+            <div class="magic-icon">✨</div>
+
+            <h2>THE MAGIC REVEAL</h2>
+
+            <p>Your selected card is...</p>
+
+            <div id="result-card" class="result-card"></div>
+
+            <h2 class="success-message">
+                I READ YOUR MIND!
+            </h2>
+
+            <button id="restart-btn" class="gold-button">
+                PLAY AGAIN
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,403 @@
+/* =================================
+   MAGIC MIND - MAIN DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+/* MAIN GAME CONTAINER */
+
+.game-container {
+    width: 100%;
+    max-width: 750px;
+    min-height: 550px;
+    background: linear-gradient(145deg, #171717, #090909);
+    border: 1px solid #b89545;
+    border-radius: 20px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.12);
+}
+
+
+/* SCREEN DESIGN */
+
+.screen {
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* HEADINGS */
+
+h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    color: #e6c56b;
+    letter-spacing: 6px;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #e6c56b;
+    font-size: clamp(24px, 5vw, 34px);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #b89545;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+
+/* MAGIC ICON */
+
+.magic-icon {
+    font-size: 65px;
+    color: #e6c56b;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #b89545;
+}
+
+
+/* DIVIDER */
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: #d4af37;
+    margin: 25px auto;
+}
+
+
+/* DESCRIPTION */
+
+.description {
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.magic-symbol {
+    font-size: 35px;
+    letter-spacing: 12px;
+    color: #e6c56b;
+    margin: 35px 0;
+}
+
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    min-height: 48px;
+    transition: 0.3s ease;
+}
+
+.gold-button {
+    background: linear-gradient(135deg, #f5dc91, #b89545);
+    color: #15100a;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+.gold-button:hover {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+    transform: translateY(-2px);
+}
+
+.dark-button {
+    background: #222222;
+    border: 1px solid #b89545;
+    color: #e6c56b;
+}
+
+.dark-button:hover {
+    background: #39301c;
+}
+
+
+/* FOOTER */
+
+.footer-text {
+    color: #a68b4a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+
+/* CARD GRID */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+
+/* PLAYING CARDS */
+
+.playing-card {
+    background: linear-gradient(145deg, #ffffff, #e8e2d5);
+    color: #171717;
+    border-radius: 8px;
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.playing-card .rank {
+    font-size: 20px;
+}
+
+.playing-card .suit {
+    font-size: 22px;
+}
+
+.playing-card.red {
+    color: #c62828;
+}
+
+.playing-card.black {
+    color: #151515;
+}
+
+
+/* QUESTION SCREEN */
+
+#question-screen > p {
+    color: #cccccc;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.answer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+#progress-text {
+    color: #b89545;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+
+/* RESULT SCREEN */
+
+.result-card {
+    width: 170px;
+    height: 240px;
+    background: linear-gradient(145deg, #fffdf5, #e6dcc6);
+    border: 3px solid #d4af37;
+    border-radius: 15px;
+    margin: 35px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #171717;
+    font-size: 65px;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.4);
+}
+
+.result-card.red {
+    color: #c62828;
+}
+
+.result-card.black {
+    color: #151515;
+}
+
+.result-card .rank {
+    font-size: 65px;
+}
+
+.result-card .suit {
+    font-size: 75px;
+}
+
+.success-message {
+    color: #e6c56b;
+    margin: 25px 0;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 30px 12px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        letter-spacing: 3px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .playing-card {
+        min-height: 65px;
+    }
+
+    .answer-buttons {
+        gap: 12px;
+    }
+
+    button {
+        padding: 14px 18px;
+    }
+
+    .result-card {
+        width: 145px;
+        height: 210px;
+    }
+}
+/* =================================
+   MAGIC ANIMATIONS
+================================= */
+
+/* Screen animation */
+
+.screen:not(.hidden) {
+    animation: screenAppear 0.7s ease;
+}
+
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Golden magic glow */
+
+.magic-icon {
+    animation: magicGlow 2s infinite alternate;
+}
+
+@keyframes magicGlow {
+    from {
+        text-shadow: 0 0 10px #b89545;
+    }
+
+    to {
+        text-shadow: 0 0 35px #ffd700,
+                     0 0 55px #b89545;
+    }
+}
+
+
+/* Playing card hover effect */
+
+.playing-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .playing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 15px #d4af37;
+    }
+}
+
+
+/* Magical card reveal */
+
+.result-card {
+    animation: cardReveal 1.2s ease;
+}
+
+@keyframes cardReveal {
+    0% {
+        opacity: 0;
+        transform: rotateY(180deg) scale(0.5);
+    }
+
+    70% {
+        opacity: 1;
+        transform: rotateY(-15deg) scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+    }
+}
+
+
+/* Button interaction */
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+/* Success message */
+
+.success-message {
+    animation: successGlow 1.5s infinite alternate;
+}
+
+@keyframes successGlow {
+    from {
+        text-shadow: 0 0 5px #b89545;
+    }
+
+    to {
+        text-shadow: 0 0 25px #ffd700;
+    }
+}
